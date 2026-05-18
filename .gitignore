@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local environment
+.env
+backend/.env
+*.local
+
+# Local PostgreSQL and generated assets
+backend/.local_pgdata/
+backend/.local_pgdata.log
+backend/storage/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Logs and local screenshots
+*.log
+*.png
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

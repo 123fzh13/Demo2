@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color: #17202a;
+    background: #f6f8fb;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: theme("fontFamily.sans");
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .markdown-body {
+    color: #17202a;
+    line-height: 1.75;
+  }
+
+  .markdown-body h1 {
+    margin: 0 0 1rem;
+    font-size: 1.7rem;
+    font-weight: 750;
+  }
+
+  .markdown-body h2 {
+    margin: 1.4rem 0 0.65rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .markdown-body h3 {
+    margin: 1.1rem 0 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .markdown-body p {
+    margin: 0.75rem 0;
+  }
+
+  .markdown-body ul,
+  .markdown-body ol {
+    margin: 0.75rem 0;
+    padding-left: 1.4rem;
+  }
+
+  .markdown-body code {
+    border-radius: 0.35rem;
+    background: #edf2f7;
+    padding: 0.1rem 0.3rem;
+    font-size: 0.92em;
+  }
+
+  .markdown-body pre {
+    overflow: auto;
+    border-radius: 0.5rem;
+    background: #17202a;
+    color: #f6f8fb;
+    padding: 1rem;
+  }
+
+  .markdown-body pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+}
