@@ -1,0 +1,7 @@
+.env
+.local_pgdata/
+.local_pgdata.log
+storage/
+__pycache__/
+*.py[cod]
+.pytest_cache/

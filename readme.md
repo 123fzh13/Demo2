@@ -112,6 +112,75 @@ IMAGE_PROVIDER=mock
 
 ## 启动项目
 
+### Docker Compose 部署
+
+推荐在 Mac 上使用 Docker Desktop 部署。先安装 Docker Desktop，然后在 Mac 终端执行：
+
+```bash
+git clone https://github.com/123fzh13/Demo2.git
+cd Demo2
+cp .env.docker.example .env
+```
+
+编辑根目录 `.env`，至少建议修改：
+
+```env
+POSTGRES_PASSWORD=换成你的数据库密码
+AUTH_SECRET_KEY=换成随机长密钥
+VOLCENGINE_API_KEY=你的火山引擎 API Key
+```
+
+如果只想先跑通流程，不调用真实火山接口，可以改成：
+
+```env
+TEXT_LLM_PROVIDER=mock
+IMAGE_PROVIDER=mock
+MOCK_MODE=false
+```
+
+启动：
+
+```bash
+docker compose up -d --build
+```
+
+访问：
+
+```text
+http://localhost:5173
+```
+
+后端健康检查：
+
+```text
+http://localhost:5173/health
+```
+
+查看日志：
+
+```bash
+docker compose logs -f backend
+docker compose logs -f frontend
+docker compose logs -f db
+```
+
+停止服务：
+
+```bash
+docker compose down
+```
+
+停止并删除数据库和本地生成资产卷：
+
+```bash
+docker compose down -v
+```
+
+Docker Compose 会创建两个持久化卷：
+
+- `postgres_data`：PostgreSQL 数据
+- `backend_storage`：生成的文章、配图文案和图片
+
 ### 后端
 
 使用你的 Python/Conda 环境安装依赖：
